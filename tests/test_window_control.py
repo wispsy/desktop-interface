@@ -1,14 +1,13 @@
 """Window matching, supported setters and bounded confirmation without a desktop."""
 
-import ctypes as c
 import unittest
 from unittest.mock import Mock, patch
 
 from cf_fixture import CFHeap
 from desktop_interface import (AmbiguousTargetError, Backend, ClosedSessionError, Desktop,
     NativeCallError, OperationTimeoutError, PermissionRequiredError, Point, Rect, Size,
-    StaleTargetError, UnsupportedFeatureError, Window, WindowId, WindowInfo, WindowState)
-from desktop_interface._backends.macos.window_control import MacOSWindowControl, _status
+    StaleTargetError, UnsupportedFeatureError, Window, WindowId, WindowInfo)
+from desktop_interface._backends.macos.window_control import MacOSWindowControl
 
 
 class AXHeap(CFHeap):

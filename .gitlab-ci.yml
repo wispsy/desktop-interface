@@ -1,0 +1,13 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH'
+    - when: never
+
+'CI 🍑':
+  image: python:3.14-bookworm
+  when: manual
+  allow_failure: false
+  timeout: 15m
+  script:
+    - 'python -m pip install --only-binary=:all: --require-hashes -r .ci/bootstrap.txt'
+    - python scripts/check_distribution.py

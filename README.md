@@ -1,4 +1,16 @@
-# Desktop Interface
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/desktop-interface-avatar.png" width="75" alt="desktop-interface mark" />
+    </td>
+    <td valign="middle">
+      <h1>desktop-interface</h1>
+      <a href=".github/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/desktop-interface/"><img src="https://img.shields.io/pypi/v/desktop-interface" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+" /></a>
+    </td>
+  </tr>
+</table>
 
 Typed native desktop APIs for Python, starting with macOS. The library uses
 documented system APIs and `ctypes`, with no third-party runtime dependencies
@@ -21,10 +33,17 @@ pointer motion, buttons, scrolling and cancellable dragging. Accessibility-tree
 inspection, listeners and capture remain planned.
 Importing the package does not load native libraries or request system access.
 
-## Installation and support
+## Quickstart
 
 ```sh
-python -m pip install desktop-interface==0.1.0
+python -m pip install desktop-interface
+```
+
+Or, in an existing [evok](https://github.com/wispsy/evok) project:
+
+```sh
+ev add desktop-interface
+ev install
 ```
 
 Python 3.12 or later is required. The native backend currently requires macOS.
@@ -41,7 +60,7 @@ a `Desktop` session on those platforms raises `UnsupportedPlatformError`.
 | Mouse | Logical motion, buttons, scrolling, dragging and scoped held buttons. |
 | Planned APIs | Accessibility-tree inspection, global listeners, hotkeys and screen capture. |
 
-CI checks Python 3.12 and 3.14 on Linux, and Python 3.14 on Windows and macOS.
+On-demand CI checks Python 3.12 and 3.14 on Linux, and Python 3.14 on Windows and macOS.
 These checks cover portable contracts, synthetic native values and installed
 distributions. Live native conformance has been verified on macOS 27.0.1 arm64
 with Python 3.14.7, one active display and a synthetic AppKit fixture. That
@@ -52,7 +71,7 @@ keyboard-layout output remain unverified.
 
 This is an initial alpha release. Public APIs may change before 1.0; changes
 and compatibility notes are recorded in
-[the changelog](https://github.com/wispsy/desktop-interface/blob/main/CHANGELOG.md).
+[the changelog](CHANGELOG.md).
 
 ## Permissions
 
@@ -243,7 +262,7 @@ inspect application contents, or capture the screen.
 
 After the release commit passes CI on `main`, a matching version tag (for
 example, `v0.1.0`) starts
-[the release workflow](https://github.com/wispsy/desktop-interface/blob/main/.github/workflows/release.yaml).
+[the release workflow](.github/workflows/release.yaml).
 It reruns the cross-platform checks, verifies tag and package versions, and
 checks both distributions and clean installations before retaining the exact
 artifacts for publication. A separate job publishes through PyPI Trusted
@@ -259,4 +278,4 @@ scope, dependencies, and acceptance criteria.
 ## License
 
 Desktop Interface is available under the
-[MIT License](https://github.com/wispsy/desktop-interface/blob/main/LICENSE).
+[MIT License](LICENSE).
