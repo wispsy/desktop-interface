@@ -1,6 +1,5 @@
 """Key ownership, layout boundaries and event failures with no global input."""
 
-import ctypes as c
 from threading import Event, Thread
 import unittest
 from unittest.mock import Mock, patch

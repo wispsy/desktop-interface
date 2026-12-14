@@ -9,7 +9,7 @@ from ..._native.collections import CFReader
 from ..._native.ownership import OwnedReference
 from ...errors import (AmbiguousTargetError, NativeCallError, OperationTimeoutError,
                        PermissionRequiredError, StaleTargetError, UnsupportedFeatureError)
-from ...geometry import Point, Rect, Size
+from ...geometry import Rect
 from ...windows import WindowInfo, WindowState
 
 

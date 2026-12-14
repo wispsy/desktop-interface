@@ -2,7 +2,8 @@
 name = "desktop-interface"
 version = "0.1.0"
 description = "Typed native desktop APIs for Python."
-readme = "README.md"
+readme = "README-pypi.md"
+keywords = ["desktop-automation", "macos", "accessibility", "window-management", "keyboard", "mouse"]
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
@@ -21,8 +22,13 @@ classifiers = [
 
 [project.urls]
 Source = "https://github.com/wispsy/desktop-interface"
+Documentation = "https://github.com/wispsy/desktop-interface#quickstart"
+Changelog = "https://github.com/wispsy/desktop-interface/blob/main/CHANGELOG.md"
 Issues = "https://github.com/wispsy/desktop-interface/issues"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.2.0"]
+build-backend = "evok_build.backend"
+
+[tool.evok-build]
+source-include = ["README.md", "CHANGELOG.md", "docs/assets/*.png", "scripts/**", "tests/**"]

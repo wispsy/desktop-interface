@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tarfile
 import tempfile
 import tomllib
@@ -53,13 +52,14 @@ def package_files(wheel: Path, version: str) -> dict[str, bytes]:
         return files
 
 
-def check_installation(wheel: Path, environment: Path, cache: Path, cwd: Path) -> None:
-    venv.EnvBuilder(with_pip=False).create(environment)
+def check_installation(artifact: Path, environment: Path, cwd: Path) -> None:
+    venv.EnvBuilder(with_pip=True).create(environment)
     interpreter = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    run(
-        "uv", "pip", "install", "--python", str(interpreter), "--no-deps",
-        "--offline", "--cache-dir", str(cache), str(wheel), cwd=cwd,
-    )
+    flags = ("--no-index",) if artifact.suffix == ".whl" else ()
+    run(str(interpreter), "-m", "pip", "--isolated", "--disable-pip-version-check",
+        "install", "--index-url", "https://pypi.org/simple/", "--no-deps", *flags,
+        str(artifact), cwd=cwd)
+    run(str(interpreter), "-m", "pip", "check", cwd=cwd)
     run(
         str(interpreter), "-I", "-c",
         "import ctypes, importlib, importlib.metadata, importlib.resources, pkgutil; "
@@ -93,9 +93,8 @@ def main(argv: list[str] | None = None) -> None:
 
     with tempfile.TemporaryDirectory(prefix="desktop-interface-distribution-") as temporary:
         work = Path(temporary)
-        cache = work / "cache"
         artifacts = work / "artifacts"
-        run("uv", "build", "--out-dir", str(artifacts), "--cache-dir", str(cache), cwd=ROOT)
+        run("ev", "build", "--backend", "declared", "--dist", str(artifacts), ".", cwd=ROOT)
         wheels = list(artifacts.glob("*.whl"))
         sources = list(artifacts.glob("*.tar.gz"))
         assert len(wheels) == len(sources) == 1
@@ -119,14 +118,14 @@ def main(argv: list[str] | None = None) -> None:
         assert len(source_roots) == 1
         rebuilt = work / "rebuilt"
         run(
-            "uv", "build", "--wheel", "--out-dir", str(rebuilt), "--cache-dir", str(cache),
+            "ev", "build", "--backend", "declared", "--dist", str(rebuilt), ".",
             cwd=source_roots[0],
         )
         rebuilt_wheels = list(rebuilt.glob("*.whl"))
         assert len(rebuilt_wheels) == 1
         assert package_files(rebuilt_wheels[0], version) == original_files, "Source build differs from wheel"
-        check_installation(wheels[0], work / "wheel-env", cache, work)
-        check_installation(rebuilt_wheels[0], work / "source-env", cache, work)
+        check_installation(wheels[0], work / "wheel-env", work)
+        check_installation(sources[0], work / "source-env", work)
         if args.output_dir is not None:
             args.output_dir.mkdir(parents=True, exist_ok=True)
             for artifact in (wheels[0], sources[0]):

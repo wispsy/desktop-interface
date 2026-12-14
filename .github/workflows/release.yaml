@@ -1,8 +1,12 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified artifacts from a protected version tag
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,6 +17,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.ref_type == 'tag'
     name: Release checks
     uses: ./.github/workflows/checks.yaml
 
@@ -25,10 +30,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: python -m pip install 'uv==0.12.19'
+      - run: 'python -m pip install --only-binary=:all: --require-hashes -r .ci/bootstrap.txt'
+      - run: git merge-base --is-ancestor HEAD origin/main
       - name: Verify and retain tagged distributions
         env:
           RELEASE_TAG: ${{ github.ref_name }}
@@ -40,6 +47,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: inputs.publish && github.ref_type == 'tag' && github.ref_protected
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-latest
