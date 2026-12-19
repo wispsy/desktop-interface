@@ -31,7 +31,7 @@ from .mouse import Mouse, MouseButton, ScrollUnit
 from .permissions import Permission, Permissions, PermissionStatus
 from .windows import Window, WindowInfo, Windows, WindowState
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "AmbiguousTargetError", "Backend", "Capability", "ClosedSessionError", "Desktop", "DesktopError",

@@ -1,8 +1,8 @@
 [project]
 name = "desktop-interface"
-version = "0.1.0"
+version = "0.1.1"
 description = "Typed native desktop APIs for Python."
-readme = "README-pypi.md"
+readme = "README.md"
 keywords = ["desktop-automation", "macos", "accessibility", "window-management", "keyboard", "mouse"]
 license = "MIT"
 license-files = ["LICENSE"]
