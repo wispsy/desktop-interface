@@ -97,7 +97,7 @@ class DistributionTests(unittest.TestCase):
         output = self.work / "dist"
         with patch.object(distribution, "run", side_effect=RuntimeError("build failed")):
             with self.assertRaisesRegex(RuntimeError, "build failed"):
-                distribution.main(["--output-dir", str(output), "--tag", "v0.1.0"])
+                distribution.main(["--output-dir", str(output)])
         self.assertFalse(output.exists())
 
 

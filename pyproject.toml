@@ -1,6 +1,6 @@
 [project]
 name = "desktop-interface"
-version = "0.1.1"
+version = "0.1.2"
 description = "Typed native desktop APIs for Python."
 readme = "README.md"
 keywords = ["desktop-automation", "macos", "accessibility", "window-management", "keyboard", "mouse"]
