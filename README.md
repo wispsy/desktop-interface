@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/desktop-interface-avatar.png" width="75" alt="desktop-interface mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/desktop-interface/main/docs/assets/desktop-interface-avatar.png" width="75" alt="desktop-interface mark" />
     </td>
     <td valign="middle">
       <h1>desktop-interface</h1>
-      <a href=".github/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/desktop-interface/"><img src="https://img.shields.io/pypi/v/desktop-interface" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+" /></a>
+      <a href="https://github.com/wispsy/desktop-interface/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/desktop-interface/"><img src="https://img.shields.io/pypi/v/desktop-interface" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="python | 3.12+" /></a>
     </td>
   </tr>
 </table>
