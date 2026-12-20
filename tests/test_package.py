@@ -13,6 +13,7 @@ class PackageTests(unittest.TestCase):
             import ctypes
             import ctypes.util
             import importlib
+            from importlib.metadata import version
             import pkgutil
 
             def blocked(*args, **kwargs):
@@ -24,7 +25,7 @@ class PackageTests(unittest.TestCase):
             ctypes.util.find_library = blocked
 
             import desktop_interface
-            assert desktop_interface.__version__ == "0.1.0"
+            assert desktop_interface.__version__ == version("desktop-interface")
             for module in pkgutil.walk_packages(
                 desktop_interface.__path__, desktop_interface.__name__ + "."
             ):
